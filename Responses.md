@@ -5,15 +5,25 @@ The base two methods that all helper methods utilize are `write(b: Buffer)` and 
 
 ### Helpers
 #### `sendString(s: string): void`
-#### `sendString(s: string): void`
-res.sendString("Hello, world!");
-	res.sendFile("/absolute-path-to-file");
-	res.sendBuffer(Buffer.from("Hello, world!", "utf8"));
-	res.sendStream(FS.createReadStream("/create-a-read-stream"));
-	res.sendError(HError.init().msg("The error message").code(HErrorStatusCode.ImATeapot));
-	res.err(HErrorStatusCode.ImATeapot, "The error message");
-	res.sendHObject({});
+This method will send a string to the client.
 
-### Errors
+#### `sendFile(path: string, options?: HFileSendOptions): void`
+This method will find a file using the absolute file path provided and send the file through the socket. There are options which are explained in [Files](Files).
+
+#### `sendBuffer(s: string): void`
+This will take the buffer provided and write it to the socket and then immediately call the `writeEnd` method.
+
+#### `sendStream(stream: FS.ReadStream, options?: HFileSendOptions): void`
+This method will take a stream provided and stream it to the client handling buffer chunk sizes and is more efficient for larger files than sending the buffer with `sendBuffer`.
+
+#### `sendError(err: HError): void`
+This will send an `HError` instance to the client. For more on errors view the [page on errors](Error).
+
+#### `sendHObject(obj: HObject): void`
+This method is helpful as you modularize your code. [`HObject`](HObject) is an interface containing one requirement: `bond(): object`. This is helpful for sending objects to the client but keeping some properties private.
+
 ### Status
+You can call `setStatusCode(value: number): void` on the response before sending anything through the socket.
+
 ### Headers
+To set a custom header on a response call `setHeader(key: string, value: string | number): void`.
