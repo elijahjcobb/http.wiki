@@ -12,6 +12,7 @@ Welcome to the hydrogen wiki! This is a work in progress and will be constantly 
 * [Creating a Server](wiki/Server)
 * [Using `HObject`](wiki/HObject)
 * [Error Handling](wiki/Error)
+* [Dynamic Endpoints](wiki/Dynamic)
 
 ## Features
 
