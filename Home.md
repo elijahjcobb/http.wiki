@@ -4,6 +4,8 @@ Welcome to the hydrogen wiki! This is a work in progress and will be constantly 
 * [Home](wiki/Home)
 * [Example](wiki/Example)
 * [Creating an Endpoint](wiki/Endpoint)
+* [Understanding Requests](wiki/Requests)
+* [Understanding Responses](wiki/Responses)
 * [Dealing with Files](wiki/Files)
 * [Enforcing Types](wiki/Types)
 * [Endpoint Groups](wiki/Groups)
