@@ -3,6 +3,12 @@ Welcome to the hydrogen wiki! This is a work in progress and will be constantly 
 ## Pages
 * [Home](wiki/Home)
 * [Example](wiki/Example)
+* [Creating an Endpoint](wiki/Endpoint)
+* [Dealing with Files](wiki/Files)
+* [Enforcing Types](wiki/Types)
+* [Endpoint Groups](wiki/Groups)
+* [Creating a Server](wiki/Server)
+* [Using `HObject`](wiki/HObject)
 
 ## Features
 
