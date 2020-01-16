@@ -109,7 +109,7 @@ endpointGroup.post("/file-upload", async(req: HRequest, res: HResponse): Promise
 });
 ```
 ### Requests
-A `HRequest` handles all incoming data from the client. View an entire page on [`HRequest`](Request).
+A `HRequest` handles all incoming data from the client. View an entire page on [`HRequest`](Requests).
 ```typescript
 const req: HRequest = ...
 req.getHeaders();
@@ -120,7 +120,7 @@ req.getBody();
 req.getPayload();
 ```
 ### Responses
-A `HResponse` handles all outgoing data to your client. View an entire page on [`HResponse`](Response).
+A `HResponse` handles all outgoing data to your client. View an entire page on [`HResponse`](Responses).
 ```typescript
 const res: HResponse = ...
 res.sendStream();
