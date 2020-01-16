@@ -1,5 +1,5 @@
 ## Basic Examples
-### Simple Server Sending a String
+### Simple Server
 ```typescript
 const rootEndpointGroup: HEndpointGroup = new HEndpointGroup();
 
@@ -14,3 +14,5 @@ rootEndpointGroup.get("/hello-obj", async(req: HRequest, res: HResponse): Promis
 const server: HHTTPServer = new HHTTPServer(rootEndpointGroup);
 server.start();
 ```
+
+... more will come later ...
