@@ -9,11 +9,15 @@ Welcome to the hydrogen wiki! This is a work in progress and will be constantly 
 * [Endpoint Groups](wiki/Groups)
 * [Creating a Server](wiki/Server)
 * [Using `HObject`](wiki/HObject)
+* [Error Handling](wiki/Error)
 
 ## Features
 
 ### Runtime Type Checking
 This project uses [typit](https://www.npmjs.com/package/typit) which is a runtime type checker written by a close friend of mine. I have exported typit in the package so you do not have to worry about importing it or depending on it in your `package.json`. By defining types in your endpoint hydrogen will automatically parse the body of the response and verify that the types match, if they do not match and error will be returned and your handler will not even be called!
+
+### Errors
+All errors are handled with hydrogen if you use an `HError` or `err(code?: HErrorStatusCode, msg?: string, show: boolean = true): void` it will be handled. You can also throw errors in a handler and hydrogen will handle them for you. If they are of type `HError` then errors codes and messages can be send to your client, if not, a `500 - Internal Server Error` will be sent.
 
 ### Coders
 Requests and responses are automatically encoded and decoded for you however you still have the option to send raw `Buffer` objects through the TCP socket that is open with your client.
