@@ -4,5 +4,16 @@ If an incoming request does not provide the required types, an error will be sen
 
 ### Example
 ```typescript
-
+endpointGroup.get("/endpoint", {
+	handler: async(req: HRequest, res: HResponse): Promise<void> => {
+                const body: {name: string, age: number} = req.getBody();
+		res.sendString(`Yay ${body.name}, provided the right types!`);
+	},
+	types: {
+		age: StandardType.NUMBER,
+		name: StandardType.STRING
+	}
+});
 ```
+
+For more documentation view [typit on NPM](https://www.npmjs.com/package/typit).
