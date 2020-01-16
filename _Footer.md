@@ -1,0 +1,1 @@
+Created by [Elijah Cobb](https://elijahcobb.com) provided under the [MIT license](https://en.wikipedia.org/wiki/MIT_License).
