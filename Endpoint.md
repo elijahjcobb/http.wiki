@@ -40,7 +40,96 @@ res.send({msg: "Hello, world!"});
 });
 ```
 ### Type Checking
-If you need to do type checking you are going to have to use an object following `HEndpointConstructorType` when you create an endpoint. Type checking is provided by 
+If you need to do type checking you are going to have to use an object following `HEndpointConstructorType` when you create an endpoint. Type checking is provided by [typit](https://www.npmjs.com/package/typit). If an incorrect type is provided a `400 - Bad Request` will be sent to the client.
+```typescript
+endpointGroup.get("/endpoint", {
+	handler: async(req: HRequest, res: HResponse): Promise<void> => {
+		res.sendString("Yay, you provided the right types!");
+	},
+	types: {
+		foo: StandardType.NUMBER,
+		bar: StandardType.STRING,
+		isAlive: StandardType.BOOLEAN,
+		nestedObjectsToo: new ObjectType({
+			foo2: StandardType.STRING
+		}),
+		anyTypeIsOkHere: SpecialType.ANY,
+		mustBeNULL: SpecialType.NULL
+	}
+});
+```
 ### Uploads
+To have a file upload simply define a `upload` object that follows the `HUploadManagerConstructorType` type:
+```typescript
+type HUploadManagerConstructorType = {
+	location: HUploadManagerLocationType;
+	extensions?: string[];
+	sizeLimit?: number;
+};
+```
+For the location you can either save the file in memory in the `HRequest` or you can stream it to the file system. You two options are `HUploadManagerLocation.PAYLOAD` or `HUploadManagerLocation.STREAM`. To access the data if you use `STREAM` you can call `getPayloadStreamPath(): string | undefined` on the `HRequest`. Do access the data if you use `PAYLOAD` you can call `getPayload(): Buffer | undefined` on the `HRequest`.
+
+```typescript
+endpointGroup.post("/file-upload", {
+	handler: async(req: HRequest, res: HResponse): Promise<void> => {
+
+		const payload: Buffer | undefined = req.getPayload();
+		const pathToStreamedData: string | undefined = req.getPayloadStreamPath();
+		
+		res.sendString(pathToStreamedData || "Oof, no file...");
+
+	},
+	upload: {
+		sizeLimit: 5_000_000,
+		extensions: ["jpeg", "jpg", "png"],
+		location: HUploadManagerLocationType.Payload || HUploadManagerLocationType.Stream
+	}
+});
+```
+
+### Downloads
+To send a file you have a few options `sendBuffer()`, `sendFile()`, and `sendStream()`. Obviously only call one of these.
+```typescript
+endpointGroup.post("/file-upload", async(req: HRequest, res: HResponse): Promise<void> => {
+
+	const absoluteFilePath: string = "/absolute-path-to-file";
+
+	res.sendBuffer(FS.readFileSync(absoluteFilePath));
+
+	const options: HFileSendOptions = {
+		type: HFileSendType.DOWNLOAD || HFileSendType.PREVIEW, // defaults to download
+		name: "file-name.jpeg",
+		mime: {type: "image", subtype: "jpeg"},
+		length: 123456789, // will automatically be calculated for you if you don't define
+	};
+
+	res.sendFile(absoluteFilePath, options);
+	res.sendStream(FS.createReadStream(absoluteFilePath), options);
+
+});
+```
 ### Requests
+A `HRequest` handles all incoming data from the client. View an entire page on [`HRequest`](Request).
+```typescript
+const req: HRequest = ...
+req.getHeaders();
+req.getEndpoint();
+req.getUrl();
+req.getMethod();
+req.getBody();
+req.getPayload();
+```
 ### Responses
+A `HResponse` handles all outgoing data to your client. View an entire page on [`HResponse`](Response).
+```typescript
+const res: HResponse = ...
+res.sendStream();
+res.sendFile();
+res.send();
+res.sendBuffer();
+res.sendString();
+res.sendHObject();
+res.sendError();
+res.err();
+res.error();
+```
