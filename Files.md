@@ -46,7 +46,7 @@ Sending files is just as easy and a very similar process. You can either stream 
 interface HFileSendOptions {
 	type?: HFileSendType.PREVIEW || HFileSendType.DOWNLOAD;
 	name?: string;
-	mime?: HMime;
+	mime?: { type: string, subtype: string };
 	length?: number;
 }
 ```
