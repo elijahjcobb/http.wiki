@@ -2,7 +2,7 @@ Welcome to the hydrogen wiki! This is a work in progress and will be constantly 
 
 ## Pages
 * [Home](wiki/Home)
-* [Example](wiki/Example)
+* [Examples](wiki/Example)
 * [Creating an Endpoint](wiki/Endpoint)
 * [Understanding Requests](wiki/Requests)
 * [Understanding Responses](wiki/Responses)
@@ -14,6 +14,35 @@ Welcome to the hydrogen wiki! This is a work in progress and will be constantly 
 * [Error Handling](wiki/Error)
 * [Dynamic Endpoints](wiki/Dynamic)
 * [Post Process Handler](wiki/PostProcessHandler)
+
+## Example
+```typescript
+import {HEndpointGroup, HHTTPServer, HRequest, HResponse, StandardType} from "@elijahjcobb/hydrogen";
+
+const rootEndpoint: HEndpointGroup = new HEndpointGroup();
+const userEndpoint: HEndpointGroup = new HEndpointGroup();
+
+userEndpoint.post("/sign-up", {
+    handler: async(req: HRequest, res: HResponse): Promise<void> => {
+
+	const body: {name: string, age: number} = req.getBody();
+	res.send({id: "xxx", name: body.name});
+
+    },
+    types: {
+	name: StandardType.STRING,
+	age: StandardType.NUMBER
+    }
+});
+
+rootEndpoint.get("/hello", async(req: HRequest, res: HResponse) => {
+    res.sendFile("/path-to-file");
+});
+
+rootEndpoint.attach("/user", userEndpoint);
+
+new HHTTPServer(rootEndpoint).start(3000);
+```
 
 ## Features
 
