@@ -1,3 +1,3 @@
 On any endpoint group you can set a dynamic endpoint. This will let you support something like `GET - /user/x` where `x` is the `id` of a user. You can use the `getEndpoint()` method available on a `HRequest` instance to get the `x` part of the endpoint or if the `id` was `1234` use `getUrl()` to get `"/user/1234"`.
 
-To define a dynamic endpoint simply provide a `HEndpointConstructorType` or a `HEndpointHandler` to `getDynamic()`, `postDynamic()`, etc. For more information on defining endpoints view the endpoint page.
+To define a dynamic endpoint simply provide a `HEndpointConstructorType` or a `HEndpointHandler` to `getDynamic()`, `postDynamic()`, etc. For more information on defining endpoints [view the endpoint page](Endpoint).
