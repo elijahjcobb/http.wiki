@@ -13,6 +13,7 @@ Welcome to the hydrogen wiki! This is a work in progress and will be constantly 
 * [Using `HObject`](wiki/HObject)
 * [Error Handling](wiki/Error)
 * [Dynamic Endpoints](wiki/Dynamic)
+* [Post Process Handler](wiki/PostProcessHandler)
 
 ## Features
 
