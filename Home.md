@@ -1,19 +1,7 @@
 Welcome to the hydrogen wiki! This is a work in progress and will be constantly updated. Below you will find pages to this wiki but also feel free to view some nice features and information about the package.
 
 ## Pages
-* [Home](wiki/Home)
-* [Examples](wiki/Example)
-* [Creating an Endpoint](wiki/Endpoint)
-* [Understanding Requests](wiki/Requests)
-* [Understanding Responses](wiki/Responses)
-* [Dealing with Files](wiki/Files)
-* [Enforcing Types](wiki/Types)
-* [Endpoint Groups](wiki/Groups)
-* [Creating a Server](wiki/Server)
-* [Using `HObject`](wiki/HObject)
-* [Error Handling](wiki/Error)
-* [Dynamic Endpoints](wiki/Dynamic)
-* [Post Process Handler](wiki/PostProcessHandler)
+View pages via the sidebar.
 
 ## Example
 ```typescript
