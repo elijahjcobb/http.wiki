@@ -13,9 +13,12 @@
 * [Dynamic Endpoints](Dynamic)
 * [Post Process Handler](PostProcessHandler)
 
+## element-ts
+Element is a group of developer tools I have built in TypeScript. Check them out at: [element-ts.com](https://element-ts.com).
+
 ## About
 **Author:** [Elijah Cobb](https://elijahcobb.com)
 
-**NPM:** [@elijahjcobb/hydrogen](https://www.npmjs.com/package/@elijahjcobb/hydrogen)
+**NPM:** [@element-ts/hydrogen](https://www.npmjs.com/package/@element-ts/hydrogen)
 
-**Issue Reporting:** [Github Issues](https://github.com/elijahjcobb/hydrogen/issues)
+**Issue Reporting:** [Github Issues](https://github.com/element-ts/hydrogen/issues)
