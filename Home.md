@@ -47,7 +47,11 @@ new HHTTPServer(rootEndpoint).start(3000);
 ## Features
 
 ### Runtime Type Checking
-This project uses [typit](https://www.npmjs.com/package/typit) which is a runtime type checker written by a close friend of mine. I have exported typit in the package so you do not have to worry about importing it or depending on it in your `package.json`. By defining types in your endpoint hydrogen will automatically parse the body of the response and verify that the types match, if they do not match and error will be returned and your handler will not even be called!
+You can easily require that a request follows a specific type. This project uses
+[@element-ts/oxygen](https://github.com/element-ts/oxygen) which is another package in the
+[element-ts](https://element-ts.com) family. All you need to do is specify a `types` object when creating a new
+endpoint. If an incoming request does not provide the required types, an error will be sent and then the socket will be
+closed. View the [types page](https://github.com/element-ts/hydrogen/wiki/Types).
 
 ### Errors
 All errors are handled with hydrogen if you use an `HError` or `err(code?: HErrorStatusCode, msg?: string, show: boolean = true): void` it will be handled. You can also throw errors in a handler and hydrogen will handle them for you. If they are of type `HError` then errors codes and messages can be send to your client, if not, a `500 - Internal Server Error` will be sent.

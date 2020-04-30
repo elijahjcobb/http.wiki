@@ -1,6 +1,8 @@
-You can easily require that a request follows a specific type. This project uses [typit](https://www.npmjs.com/package/typit) which is written by a close friend of mine. All you need to do is specify a `types` object when creating a new request.
-
-If an incoming request does not provide the required types, an error will be send and then the socket will be closed.
+You can easily require that a request follows a specific type. This project uses
+[@element-ts/oxygen](https://github.com/element-ts/oxygen) which is another package in the
+[element-ts](https://element-ts.com) family. All you need to do is specify a `types` object when creating a new
+endpoint. If an incoming request does not provide the required types, an error will be sent and then the socket will be
+closed.
 
 ### Example
 ```typescript
@@ -10,10 +12,10 @@ endpointGroup.get("/endpoint", {
 		res.sendString(`Yay ${body.name}, provided the right types!`);
 	},
 	types: {
-		age: StandardType.NUMBER,
-		name: StandardType.STRING
+		age: OStandardType.number,
+		name: OStandardType.string
 	}
 });
 ```
 
-For more documentation view [typit on NPM](https://www.npmjs.com/package/typit).
+For more documentation view [oxygen on Github](https://github.com/element-ts/oxygen).
